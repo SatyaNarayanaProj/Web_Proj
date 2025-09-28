@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Pro - Elite Digital Academy</title>
+    <!-- Load Inter font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font family setting (Inter is required) */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827; /* Gray-900 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5; /* Indigo-600 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1; /* Indigo-500 */
+        }
+
+        /* Custom style for the premium gradient button */
+        .premium-btn {
+            background-image: linear-gradient(to right, #4f46e5 0%, #a855f7 100%);
+            transition: all 0.3s ease;
+        }
+        .premium-btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.5); /* Deeper shadow on hover */
+            transform: translateY(-4px); /* Larger lift on hover */
+        }
+
+        /* Hero CTA Pulse Animation */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(79, 70, 229, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+        }
+        .cta-glow-pulse {
+            animation: pulse-glow 2.5s infinite cubic-bezier(0.66, 0, 0.34, 1);
+        }
+
+        /* Scroll Reveal Animation (Fluidity) */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px); /* Initial hidden position */
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+
+    <!-- Navbar - Fixed and Sleek -->
+    <nav class="sticky top-0 z-50 bg-gray-900/90 backdrop-blur-lg border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-extrabold text-indigo-400 tracking-wider">
+                    Learn<span class="text-gray-100">Academy</span>
+                </a>
+
+                <!-- Desktop Menu Links -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#paths" class="text-sm font-medium hover:text-indigo-400 transition-colors">Learning Paths</a>
+                    <a href="#features" class="text-sm font-medium hover:text-indigo-400 transition-colors">Platform</a>
+                    <a href="#outcomes" class="text-sm font-medium hover:text-indigo-400 transition-colors">Outcomes</a>
+                    <a href="#pricing" class="text-sm font-medium hover:text-indigo-400 transition-colors">Enroll</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <button class="premium-btn text-white font-semibold py-2 px-6 rounded-lg text-sm shadow-lg">
+                        Start Learning
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-400 hover:text-indigo-400 transition-colors focus:outline-none">
+                    <!-- Icon for Menu (lucide-react icon equivalent) -->
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-2 sm:px-3">
+                <a href="#paths" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 transition-colors">Learning Paths</a>
+                <a href="#features" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 transition-colors">Platform</a>
+                <a href="#outcomes" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 transition-colors">Outcomes</a>
+                <a href="#pricing" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 transition-colors">Enroll</a>
+                <button class="premium-btn w-full text-white font-semibold py-2 px-3 rounded-lg text-base shadow-lg mt-4">
+                    Start Learning
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section - High Impact, Fluid, and Learning Focused -->
+        <section class="py-24 md:py-40 text-center relative overflow-hidden fade-in-up">
+            <!-- Subtle background glow/effect for premium look -->
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/50 via-gray-900/10 to-transparent"></div>
+            <div class="relative max-w-4xl mx-auto px-4">
+                <p class="text-indigo-400 uppercase tracking-widest text-sm font-semibold mb-3 fade-in-up">Master Your Digital Future</p>
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-extrabold leading-tight mb-6 fade-in-up">
+                    <span class="block bg-clip-text text-transparent bg-gradient-to-r from-gray-50 to-indigo-400">
+                        Acquire Elite
+                    </span>
+                    <span class="block">
+                        Technical Competency.
+                    </span>
+                </h1>
+                <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto fade-in-up">
+                    The only academy leveraging $99.9\%$-accurate, real-time industry data to build world-class curriculum and accelerate your career path.
+                </p>
+                <button class="premium-btn text-white font-bold py-4 px-10 rounded-xl text-lg transition-transform focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 cta-glow-pulse fade-in-up">
+                    View All Learning Paths
+                </button>
+            </div>
+        </section>
+
+        <!-- Learning Paths Section (Formerly Features) - Responsive Grid -->
+        <section id="paths" class="py-20 md:py-28 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 fade-in-up">
+                    <h2 class="text-4xl sm:text-5xl font-bold text-gray-50 mb-4">Curated Learning Paths</h2>
+                    <p class="text-xl text-gray-400">Roadmaps built by experts, designed for mastery.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Path Card 1 -->
+                    <div class="group bg-gray-800 p-8 rounded-xl border border-gray-700 transition-all duration-300 hover:border-indigo-500 hover:shadow-2xl hover:shadow-indigo-900/50 transform hover:scale-[1.02] fade-in-up">
+                        <div class="text-indigo-400 mb-4">
+                            <!-- SVG Icon: Code/Development -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-100 group-hover:text-indigo-300">Full Stack Development</h3>
+                        <p class="text-gray-400 text-base">From Python back-ends to React front-ends. Build scalable, enterprise-level applications from the ground up.</p>
+                    </div>
+
+                    <!-- Path Card 2 -->
+                    <div class="group bg-gray-800 p-8 rounded-xl border border-gray-700 transition-all duration-300 hover:border-indigo-500 hover:shadow-2xl hover:shadow-indigo-900/50 transform hover:scale-[1.02] fade-in-up">
+                        <div class="text-indigo-400 mb-4">
+                            <!-- SVG Icon: AI/Brain -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19C7.343 19 6 17.657 6 16s1.343-3 3-3m0 6v-3m0-3h.01M16 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-100 group-hover:text-indigo-300">Advanced Data Science & AI</h3>
+                        <p class="text-gray-400 text-base">Master machine learning, deep neural networks, and big data architecture with cloud deployment.</p>
+                    </div>
+
+                    <!-- Path Card 3 -->
+                    <div class="group bg-gray-800 p-8 rounded-xl border border-gray-700 transition-all duration-300 hover:border-indigo-500 hover:shadow-2xl hover:shadow-indigo-900/50 transform hover:scale-[1.02] fade-in-up">
+                        <div class="text-indigo-400 mb-4">
+                            <!-- SVG Icon: Cloud/Security -->
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-100 group-hover:text-indigo-300">Cloud & Cyber Security</h3>
+                        <p class="text-gray-400 text-base">Learn DevOps practices, secure cloud infrastructure (AWS/Azure), and advanced threat mitigation strategies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deep Dive Section (New Side-by-Side Content) -->
+        <section id="features" class="py-20 md:py-28 bg-gray-800/50 border-t border-b border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                    <!-- Content Block (Left/Top on Mobile) -->
+                    <div class="mb-12 lg:mb-0 fade-in-up">
+                        <span class="text-sm font-semibold text-indigo-400 uppercase tracking-wider">The Learn Difference</span>
+                        <h2 class="mt-2 text-4xl sm:text-5xl font-extrabold text-gray-50">
+                            Real-World Projects, Instantly Deployed.
+                        </h2>
+                        <p class="mt-4 text-lg text-gray-400">
+                            Forget outdated theoretical exercises. Our platform gives you immediate access to a live, sandboxed environment where you execute projects based on *current* industry demands.
+                        </p>
+                        <ul class="mt-6 space-y-4 text-gray-300">
+                            <li class="flex items-start">
+                                <svg class="h-6 w-6 text-indigo-400 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Guided, step-by-step video lessons from working engineers.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-6 w-6 text-indigo-400 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Immediate, AI-driven feedback on your code and architecture.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-6 w-6 text-indigo-400 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Access to a private community of elite mentors and peers.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Image/Mockup Block (Right/Bottom on Mobile) -->
+                    <div class="fade-in-up">
+                        <img class="w-full rounded-2xl shadow-2xl border-2 border-indigo-700/50" 
+                            src="https://placehold.co/800x600/1e293b/a855f7?text=Platform+Mockup" 
+                            alt="Screenshot of the Learn Pro learning platform dashboard"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/1e293b/a855f7?text=Visual+Dashboard';"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Outcomes Section (Formerly Testimonials) -->
+        <section id="outcomes" class="py-20 md:py-28">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-up">
+                <h2 class="text-4xl font-bold text-gray-50 mb-8">Measureable Success Outcomes</h2>
+                <blockquote class="text-3xl italic font-medium text-gray-200 border-l-4 border-indigo-500 pl-6 mx-auto max-w-2xl">
+                    "I secured a Senior Engineer role just four months after starting the Data Science Path. The curriculum is challenging, relevant, and directly applicable to high-level interviews."
+                </blockquote>
+                <div class="mt-8">
+                    <p class="text-xl font-semibold text-indigo-400">Marcus Chen</p>
+                    <p class="text-lg text-gray-400">Software Architect, Formerly Learn Academy Student</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Footer Section (Enroll) -->
+        <section id="pricing" class="py-20 md:py-28 text-center border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 fade-in-up">
+                <h2 class="text-4xl sm:text-5xl font-bold text-gray-50 mb-4">Your Career Ascent Starts Now.</h2>
+                <p class="text-xl text-gray-400 mb-10">Choose your path and begin building a portfolio that demands attention. Zero risk, 7-day free access to all content.</p>
+                <button class="premium-btn text-white font-bold py-4 px-12 rounded-xl text-xl transition-transform focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                    See Enrollment Plans
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Column 1: Logo & Mission -->
+                <div>
+                    <a href="#" class="text-2xl font-extrabold text-indigo-400 tracking-wider mb-4 block">Learn<span class="text-gray-100">Academy</span></a>
+                    <p class="text-sm text-gray-500">
+                        The elite path to technical mastery.
+                    </p>
+                </div>
+
+                <!-- Column 2: Program -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-100 tracking-wider uppercase mb-4">Program</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#paths" class="text-base text-gray-400 hover:text-indigo-400 transition-colors">Curriculum</a></li>
+                        <li><a href="#features" class="text-base text-gray-400 hover:text-indigo-400 transition-colors">Live Labs</a></li>
+                        <li><a href="#pricing" class="text-base text-gray-400 hover:text-indigo-400 transition-colors">Tuition</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Community -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-100 tracking-wider uppercase mb-4">Community</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-base text-gray-400 hover:text-indigo-400 transition-colors">Alumni Network</a></li>
+                        <li><a href="#" class="text-base text-gray-400 hover:text-indigo-400 transition-colors">Mentorship</a></li>
+                        <li><a href="#" class="text-base text-gray-400 hover:text-indigo-400 transition-colors">Career Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Resources -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-100 tracking-wider uppercase mb-4">Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-base text-gray-400 hover:text-indigo-400 transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-base text-gray-400 hover:text-indigo-400 transition-colors">Privacy</a></li>
+                        <li><a href="#" class="text-base text-gray-400 hover:text-indigo-400 transition-colors">Terms of Use</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-800 pt-8 text-center">
+                <p class="text-base text-gray-500">&copy; 2025 Learn Academy, Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and Scroll Reveal -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = mobileMenu.querySelectorAll('a');
+            const menuIcon = document.getElementById('menu-icon');
+
+            // --- Mobile Menu Toggle ---
+            menuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                // Change icon from menu (M4 6h16...) to close (M6 18L18 6...)
+                menuIcon.setAttribute('d', isHidden ? 'M4 6h16M4 12h16m-7 6h7' : 'M6 18L18 6M6 6l12 12');
+            });
+
+            // Close menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.setAttribute('d', 'M4 6h16M4 12h16m-7 6h7');
+                });
+            });
+
+            // Function to add a background shadow to the navbar on scroll
+            const navbar = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-xl', 'shadow-gray-900/50');
+                } else {
+                    navbar.classList.remove('shadow-xl', 'shadow-gray-900/50');
+                }
+            });
+
+            // --- Intersection Observer for Scroll Reveal ---
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Element is in view, add the 'visible' class to trigger transition
+                        entry.target.classList.add('visible');
+                        // Stop observing once it's visible
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                // Root margin controls when the observation starts. 
+                // 10% from the bottom of the viewport
+                rootMargin: '0px 0px -10% 0px',
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            // Observe all elements with the 'fade-in-up' class
+            const elementsToObserve = document.querySelectorAll('.fade-in-up');
+            elementsToObserve.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
